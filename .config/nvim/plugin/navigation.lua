@@ -97,6 +97,7 @@ vim.api.nvim_create_autocmd("UIEnter", {
     })
 
     local fzf = require("fzf-lua")
+    fzf.register_ui_select()
     vim.keymap.set("n", "<leader>sf", fzf.files, { desc = "[S]earch [F]iles" })
     vim.keymap.set("n", "<leader>s.", fzf.oldfiles, { desc = "[S]earch recently used files ('.' for repeat)" })
     vim.keymap.set("n", "<leader>sh", fzf.helptags, { desc = "[S]earch [H]elp" })

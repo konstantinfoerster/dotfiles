@@ -4,7 +4,7 @@ vim.schedule(function()
     { src = "https://github.com/brenoprata10/nvim-highlight-colors", name = "nvim-highlight-colors" },
     -- highlighting other uses of the word under the cursor
     { src = "https://github.com/RRethy/vim-illuminate", name = "vim-illuminate" },
-    -- better input and selection picker
+    -- better input
     -- show indent guides
     { src = "https://github.com/folke/snacks.nvim", name = "snacks.nvim" },
   })
@@ -21,7 +21,6 @@ vim.schedule(function()
         enabled = false,
       },
     },
-    picker = { enabled = true },
   })
 end)
 
@@ -38,7 +37,7 @@ vim.api.nvim_create_autocmd("BufRead", {
       signs = false,
     })
 
-    vim.keymap.set("n", "<leader>tc", "<Cmd>TodoTrouble<CR>", { desc = "[T]rouble [C]omments" })
+    vim.keymap.set("n", "<leader>tc", "<Cmd>TodoFzfLua<CR>", { desc = "[T]odo [C]omments" })
   end),
 })
 

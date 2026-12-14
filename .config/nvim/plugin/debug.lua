@@ -5,17 +5,8 @@ vim.api.nvim_create_autocmd("UIEnter", {
       { src = "https://github.com/mason-org/mason.nvim", name = "mason.nvim" },
       { src = "https://github.com/mfussenegger/nvim-dap", name = "nvim-dap" },
       { src = "https://github.com/rcarriga/nvim-dap-ui", name = "nvim-dap-ui" },
-      { src = "https://github.com/jay-babu/mason-nvim-dap.nvim", name = "mason-nvim-dap.nvim" },
       { src = "https://github.com/leoluz/nvim-dap-go", name = "nvim-dap-go" },
       { src = "https://github.com/nvim-neotest/nvim-nio", name = "nvim-nio" },
-    })
-
-    require("mason-nvim-dap").setup({
-      handlers = {},
-
-      ensure_installed = {
-        "delve",
-      },
     })
 
     local dap = require("dap")

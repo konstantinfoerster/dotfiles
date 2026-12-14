@@ -113,7 +113,6 @@ vim.schedule(function()
       keybind("n", "gi", "<cmd>FzfLua lsp_implementations<CR>", "[G]oto [I]mplementations")
       keybind("n", "gt", "<cmd>FzfLua lsp_typedefs<CR>", "[G]oto [T]ype definitions")
       keybind("n", "<C-k>", vim.lsp.buf.signature_help, "Show signature for currently completing func")
-      keybind("n", "K", vim.lsp.buf.hover, "Show documentation about the word under cursor")
       keybind({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "[C]ode [A]ctions")
       keybind("n", "<leader>cr", vim.lsp.buf.rename, "[C]ode [R]ename")
       keybind("n", "<leader>tD", "<cmd>FzfLua lsp_document_diagnostics<CR>", "Show document [D]iagnostics")
@@ -135,11 +134,6 @@ vim.schedule(function()
     "shellcheck",
   }
 
-  local capabilities = require("blink.cmp").get_lsp_capabilities(vim.lsp.protocol.make_client_capabilities())
-  vim.lsp.config("*", {
-    capabilities = capabilities,
-  })
-
   -- frontend stuff
   vim.lsp.enable({ "cssls", "vtsls", "vue_ls" })
   table.insert(mason_packages, "css-lsp")
@@ -156,6 +150,7 @@ vim.schedule(function()
   })
   vim.lsp.enable({ "gopls", "lua_ls" })
   table.insert(mason_packages, "gopls")
+  table.insert(mason_packages, "delve")
   table.insert(mason_packages, "lua-language-server")
   vim.lsp.enable("jdtls")
   table.insert(mason_packages, "jdtls")
@@ -163,6 +158,9 @@ vim.schedule(function()
   -- other stuff
   vim.lsp.enable("yamlls")
   table.insert(mason_packages, "yaml-language-server")
+
+  -- run code lens on current line with grx
+  vim.lsp.codelens.enable(false)
 
   require("mason").setup({
     ui = {

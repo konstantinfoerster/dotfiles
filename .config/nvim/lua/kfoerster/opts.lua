@@ -2,9 +2,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- mapping for german layout + to ] (applied only in normal mode)
--- sadly umlauts are not supported e.g. ü[ wont' work
-vim.opt.langmap = "+]"
+-- mapping for german layout + to ] and ü to [ (applied only in normal mode)
+vim.opt.langmap = "+],ü["
 
 -- disable mouse
 vim.opt.mouse = ""
